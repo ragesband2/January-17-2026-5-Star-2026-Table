@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5-Star 2026 Table</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #f39c12;
+            text-shadow: 0 0 10px rgba(243, 156, 18, 0.5);
+        }
+        
+        .table-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        th {
+            background: rgba(243, 156, 18, 0.2);
+            color: #fff;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .star-rating {
+            color: #f39c12;
+            font-size: 20px;
+        }
+        
+        .img-container {
+            width: 100px;
+            height: 100px;
+            overflow: hidden;
+            border-radius: 50%;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 2s ease;
+            filter: saturate(100%) hue-rotate(0deg);
+        }
+        
+        .img-container:hover img {
+            filter: saturate(150%) hue-rotate(30deg);
+            box-shadow: 0 0 20px 5px rgba(243, 156, 18, 0.8);
+            transform: scale(1.1);
+        }
+        
+        .speak-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        
+        .speak-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .speak-btn:active {
+            transform: translateY(0);
+        }
+        
+        .voice-selector {
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        select {
+            padding: 8px 15px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            margin-left: 10px;
+        }
+        
+        option {
+            background: #1a1a2e;
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(46, 204, 113, 0.9);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <h1>5-Star 2026 Table</h1>
+    
+    <div class="voice-selector">
+        <label for="voiceSelect">Piliin ang Boses:</label>
+        <select id="voiceSelect"></select>
+    </div>
+    
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Larawan</th>
+                    <th>Pangalan</th>
+                    <th>Rating</th>
+                    <th>Deskripsyon</th>
+                    <th>Aksyon</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>
+                        <div class="img-container">
+                            <img src="https://picsum.photos/seed/item1/200/200.jpg" alt="Item 1">
+                        </div>
+                    </td>
+                    <td class="speakable" data-text="Reinalyn">Reinalyn</td>
+                    <td>
+                        <div class="star-rating">★★★★★</div>
+                    </td>
+                    <td class="speakable" data-text="Ang pinakamagandang bituin sa 2026">Ang pinakamagandang bituin sa 2026</td>
+                    <td>
+                        <button class="speak-btn" data-text="Reinalyn, ang pinakamagandang bituin sa 2026">Makinig</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>
+                        <div class="img-container">
+                            <img src="https://picsum.photos/seed/item2/200/200.jpg" alt="Item 2">
+                        </div>
+                    </td>
+                    <td class="speakable" data-text="Pearl">Pearl</td>
+                    <td>
+                        <div class="star-rating">★★★★★</div>
+                    </td>
+                    <td class="speakable" data-text="Isang hiyas na nagkakaisa sa 2026">Isang hiyas na nagkakaisa sa 2026</td>
+                    <td>
+                        <button class="speak-btn" data-text="Pearl, isang hiyas na nagkakaisa sa 2026">Makinig</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>
+                        <div class="img-container">
+                            <img src="https://picsum.photos/seed/item3/200/200.jpg" alt="Item 3">
+                        </div>
+                    </td>
+                    <td class="speakable" data-text="Veronica">Veronica</td>
+                    <td>
+                        <div class="star-rating">★★★★★</div>
+                    </td>
+                    <td class="speakable" data-text="Ang katotohanan at tapat na puso sa 2026">Ang katotohanan at tapat na puso sa 2026</td>
+                    <td>
+                        <button class="speak-btn" data-text="Veronica, ang katotohanan at tapat na puso sa 2026">Makinig</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>
+                        <div class="img-container">
+                            <img src="https://picsum.photos/seed/item4/200/200.jpg" alt="Item 4">
+                        </div>
+                    </td>
+                    <td class="speakable" data-text="Ricel">Ricel</td>
+                    <td>
+                        <div class="star-rating">★★★★★</div>
+                    </td>
+                    <td class="speakable" data-text="Ang matamis na pangako para sa 2026">Ang matamis na pangako para sa 2026</td>
+                    <td>
+                        <button class="speak-btn" data-text="Ricel, ang matamis na pangako para sa 2026">Makinig</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>
+                        <div class="img-container">
+                            <img src="https://picsum.photos/seed/item5/200/200.jpg" alt="Item 5">
+                        </div>
+                    </td>
+                    <td class="speakable" data-text="Reychelle">Reychelle</td>
+                    <td>
+                        <div class="star-rating">★★★★★</div>
+                    </td>
+                    <td class="speakable" data-text="Ang liwanag ng pag-asa sa 2026">Ang liwanag ng pag-asa sa 2026</td>
+                    <td>
+                        <button class="speak-btn" data-text="Reychelle, ang liwanag ng pag-asa sa 2026">Makinig</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="notification" id="notification">
+        <p id="notificationText">Nagsasalita na...</p>
+    </div>
+
+    <script>
+        // Get the voice selector element
+        const voiceSelect = document.getElementById('voiceSelect');
+        let voices = [];
+        
+        // Populate the voice selector
+        function populateVoiceList() {
+            voices = speechSynthesis.getVoices();
+            
+            // Clear existing options
+            voiceSelect.innerHTML = '';
+            
+            // Create an option for each voice
+            for (let i = 0; i < voices.length; i++) {
+                const option = document.createElement('option');
+                option.textContent = `${voices[i].name} (${voices[i].lang})`;
+                
+                // Set the option value to the voice's name
+                option.setAttribute('data-name', voices[i].name);
+                
+                // Check if it's a Filipino/Tagalog voice
+                if (voices[i].lang.includes('tl') || voices[i].lang.includes('fil')) {
+                    option.selected = true;
+                }
+                
+                voiceSelect.appendChild(option);
+            }
+        }
+        
+        // Execute populateVoiceList when voices are loaded
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = populateVoiceList;
+        }
+        
+        // Initial population of voice list
+        populateVoiceList();
+        
+        // Get the notification element
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notificationText');
+        
+        // Function to show notification
+        function showNotification(message) {
+            notificationText.textContent = message;
+            notification.classList.add('show');
+            
+            // Hide notification after 3 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Function to speak text
+        function speakText(text) {
+            // Cancel any ongoing speech
+            window.speechSynthesis.cancel();
+            
+            // Create a new SpeechSynthesisUtterance instance
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Set the language to Tagalog
+            utterance.lang = 'tl-PH';
+            
+            // Set the selected voice
+            const selectedOption = voiceSelect.selectedOptions[0].getAttribute('data-name');
+            for (let i = 0; i < voices.length; i++) {
+                if (voices[i].name === selectedOption) {
+                    utterance.voice = voices[i];
+                    break;
+                }
+            }
+            
+            // Set speech rate and pitch
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            
+            // Show notification
+            showNotification('Nagsasalita na...');
+            
+            // Speak the text
+            window.speechSynthesis.speak(utterance);
+            
+            // Hide notification when speech ends
+            utterance.onend = function() {
+                notification.classList.remove('show');
+            };
+        }
+        
+        // Add click event to all speakable elements
+        document.querySelectorAll('.speakable').forEach(element => {
+            element.addEventListener('click', function() {
+                const text = this.getAttribute('data-text');
+                speakText(text);
+            });
+        });
+        
+        // Add click event to all speak buttons
+        document.querySelectorAll('.speak-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const text = this.getAttribute('data-text');
+                speakText(text);
+            });
+        });
+    </script>
+</body>
+</html>
